@@ -142,6 +142,7 @@ These are things I might implement in the future:
   * Support FP8 and potentially NVFP4 training.
   * Tune hyperparameters further.
 * Architecture improvements:
+  * N-gram embedding tables.
   * Interesting idea to try out: Overwhelmingly large vocab like Gemma-3-270m which might help with small models.
   * Custom tokenizer.
   * Experiment with H-net as a replacement for BPE tokenizers.
