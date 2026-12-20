@@ -244,7 +244,7 @@ class GPT(nn.Module):
         cos, sin = cos[None, None, :, :], sin[None, None, :, :]
         return cos, sin
 
-    def forward(self, token_ids, targets=None, loss_reduction="mean"):
+    def forward(self, token_ids, targets=None, loss_reduction="mean", last_only=False):
         _, seq_len = token_ids.shape
 
         # Token embedding
@@ -291,6 +291,8 @@ class GPT(nn.Module):
         embedding = rms_norm(embedding)
 
         # Linear output projection
+        if last_only:
+            embedding = embedding[:, -1:, :]
         output = self.output(embedding)
 
         # Logits softcapping
